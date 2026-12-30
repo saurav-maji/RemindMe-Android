@@ -29,7 +29,7 @@ class MainActivity:Activity(){
  root=LinearLayout(this).apply{orientation=1;setPadding(20,18,20,12);setBackgroundColor(Color.rgb(247,248,252))};setContentView(root);render()}
  private fun txt(s:String,n:Float=15f,b:Boolean=false)=TextView(this).apply{text=s;textSize=n;setTextColor(ink);if(b)setTypeface(null,1)}
  private fun render(){root.removeAllViews();root.addView(txt("REMINDME",12f,true));root.addView(txt("Your day, in order.",27f,true).apply{setPadding(0,5,0,14)})
- search=EditText(this).apply{hint="Search reminders";singleLine=true;setPadding(15,5,15,5);setBackgroundColor(Color.WHITE);addTextChangedListener(object:TextWatcher{override fun beforeTextChanged(s:CharSequence?,a:Int,c:Int,f:Int){};override fun onTextChanged(s:CharSequence?,a:Int,b:Int,c:Int){renderRows()};override fun afterTextChanged(e:Editable?) {}})}
+ search=EditText(this).apply{hint="Search reminders";isSingleLine=true;setPadding(15,5,15,5);setBackgroundColor(Color.WHITE);addTextChangedListener(object:TextWatcher{override fun beforeTextChanged(s:CharSequence?,a:Int,c:Int,f:Int){};override fun onTextChanged(s:CharSequence?,a:Int,b:Int,c:Int){renderRows()};override fun afterTextChanged(e:Editable?) {}})}
  root.addView(search,LinearLayout.LayoutParams(-1,52));val filters=LinearLayout(this)
  listOf("All","Today","Upcoming","Completed").forEach{f->filters.addView(Button(this).apply{text=f;isAllCaps=false;textSize=10f;setOnClickListener{filter=f;render()}})};root.addView(filters)
  root.addView(txt("MY LISTS",12f,true).apply{setPadding(0,10,0,2)});val ls=LinearLayout(this)
